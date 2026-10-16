@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "entry_id": "bolt-exl3-2.08bpw-3090-q200v2-20261016",
+  "recorded_utc": "2026-10-16T20:00:00Z",
+  "model": {
+    "id": "nemotron-3.5-bolt-74b-a9b-exl3-2.08bpw",
+    "display_name": "Nemotron 3.5 Bolt 74B-A9B EXL3 2.08 bpw, RTX 3090, no drafter",
+    "family": "Nemotron-3.5-Bolt",
+    "weights": "r0b0tlab/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-EXL3-2.08bpw",
+    "base_model": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16",
+    "quantization": "EXL3 mul1; experts 2, shared/Mamba 3, attention/latent 4, embed and head 6; average 2.08"
+  },
+  "runtime": {
+    "hardware": "1x NVIDIA GeForce RTX 3090 (sm_86, 24 GB), host venv",
+    "base_url_omitted": true,
+    "image_id": "sha256:c01743fb16942c954251ade685bfb44378a978b64ff2f06b2444a59ed5153e06",
+    "image_id_note": "sandbox digest only. Serve ran on the host venv at exllamav3 21ce2d1a82cab53c9e1301aef92f1239459278b8, no container, no drafter.",
+    "engine": "exllamav3 21ce2d1a82cab53c9e1301aef92f1239459278b8, serve_openai.py, KV q8, cache 262144, served max_model_len 262080",
+    "profile_id": "ab77096c22007aafa2b006f11f7ab4232cdd736d",
+    "candidate_id": "bolt-exl3-2.08bpw-3090-nodraft"
+  },
+  "harness": {
+    "name": "r0b0bench",
+    "version": "q200v2-kit",
+    "profile": "q200v2",
+    "kit_status": "INCOMPLETE",
+    "kit_status_note": "8 IFEval rows finish_reason length at 8192. Cap not raised."
+  },
+  "scores": {
+    "q200v2_text180": {
+      "status": "INCOMPLETE",
+      "rows": 180,
+      "transported": 172,
+      "families": {
+        "gsm8k": {"n": 80, "correct": 76, "accuracy": 0.95},
+        "humaneval": {"n": 40, "correct": 38, "accuracy": 0.95},
+        "ifeval": {"n": 40, "transported": 32, "correct": 32, "ungraded_length": 8},
+        "hard_reasoning": {"n": 20, "correct": 19, "accuracy": 0.95, "method": "independent_manual_review", "miss": "hard-12"}
+      },
+      "e2e_tok_s": {
+        "mean": 79.37,
+        "p50": 79.59,
+        "aggregate": 80.03,
+        "completion_tokens_total": 217871,
+        "per_family_mean": {"gsm8k": 78.89, "humaneval": 79.19, "ifeval": 80.04, "hard_reasoning": 80.33},
+        "method": "completion_tokens / elapsed_seconds per row, length rows included",
+        "workers": 1,
+        "client_location": "same_host"
+      }
+    }
+  },
+  "hub": {
+    "language": "r0b0tlab/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-EXL3-2.08bpw",
+    "language_weights_revision": "e69327ac72e0ed281785fdbe3542d40cdaf55f7a",
+    "draft": "r0b0tlab/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-LiLiCorr-EXL3-6bpw",
+    "draft_revision": "4a6d07994d47d09a6d4eba525a3673f2a714d9ae",
+    "draft_base_model": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-LiLiCorr"
+  }
+}
