@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "entry_id": "qwen4-35b-a3b-gsq-iq3-s-x99-systems-20261223",
+  "recorded_utc": "2026-12-24T01:10:45.727973+00:00",
+  "model": {
+    "id": "qwen4-35b-a3b-gsq-rco-iq3_s",
+    "display_name": "Qwen4-35B-A3B GSQ iq3_s (Strata q4-lite + MTP, 2x RTX A4000 16G)"
+  },
+  "runtime": {
+    "hardware": "Xeon E5-2686 v4 (18c/36t), 61 GB DDR4, 2x RTX A4000 16G + RTX A2000 12G",
+    "base_url_omitted": true,
+    "service": "strata (llama.cpp-family q4-lite runtime)",
+    "context_length": 131072,
+    "quantization": "custom GSQ pack (iq3_s weights) on q4-lite runtime",
+    "speculative": {
+      "method": "mtp",
+      "config": "q4-lite MTP, rt-blk40, spec depth 3",
+      "server_log_acceptance": "~132/134 draft tokens accepted"
+    },
+    "template_default": "reasoning ON — served Strata pack chat_template.jinja default (injects 'Reasoning effort is set to high' system block); R0B0BENCH_CHAT_TEMPLATE_KWARGS was unset for this run; q4-lite (llama.cpp-family) server ignores unknown chat_template_kwargs sent in extra_body"
+  },
+  "harness": {
+    "name": "r0b0bench",
+    "version": "1.0.0rc2",
+    "profile": "systems"
+  },
+  "scores": {
+    "canary": {
+      "status": "PASS",
+      "passed": true,
+      "n": 5
+    },
+    "canary_end": {
+      "status": null
+    },
+    "multichallenge": {
+      "status": null,
+      "accuracy": null,
+      "correct": null,
+      "total": null,
+      "by_axis": null,
+      "judge_models": null,
+      "judge_providers": null,
+      "data_revision": null,
+      "dataset_sha256": null,
+      "comparable_only_with_same_judge": null
+    },
+    "bfcl_mt": {
+      "status": "PASS",
+      "accuracy": 0.685,
+      "correct": 137,
+      "total": 200
+    },
+    "bfcl_ast": {
+      "status": "PASS",
+      "micro_accuracy": 0.36666666666666664,
+      "categories": {
+        "multiple": {
+          "accuracy": 0.37,
+          "correct_count": 74,
+          "path": "<private>",
+          "raw": {
+            "accuracy": 0.37,
+            "correct_count": 74,
+            "total_count": 200
+          },
+          "total_count": 200
+        },
+        "parallel": {
+          "accuracy": 0.54,
+          "correct_count": 108,
+          "path": "<private>",
+          "raw": {
+            "accuracy": 0.54,
+            "correct_count": 108,
+            "total_count": 200
+          },
+          "total_count": 200
+        },
+        "parallel_multiple": {
+          "accuracy": 0.19,
+          "correct_count": 38,
+          "path": "<private>",
+          "raw": {
+            "accuracy": 0.19,
+            "correct_count": 38,
+            "total_count": 200
+          },
+          "total_count": 200
+        }
+      }
+    },
+    "latency": {
+      "status": "PASS",
+      "ttft_ms_mean": 859.2339500028174,
+      "itl_ms_mean": null,
+      "e2el_ms_mean": 859.8212750002858
+    },
+    "concurrency": {
+      "status": "PASS",
+      "ladder_aggregate_tok_s": {
+        "1": 166.80674032520864,
+        "2": 165.54341934190023,
+        "4": 163.4011082902215,
+        "6": 167.17196313468494
+      }
+    },
+    "throughput": {
+      "status": "PASS",
+      "decode_median_client_tok_s": 149.91129971574176,
+      "prefill_median_prompt_tok_s": 131792.09382720673,
+      "prefill_median_prompt_tok_s_proxy": 131792.09382720673,
+      "prefill_mean_prompt_tok_s": 131792.09382720673,
+      "prefill_median_prompt_tokens": 22785.0
+    },
+    "qa": {
+      "status": null,
+      "accuracy": null,
+      "correct": null,
+      "n": null
+    },
+    "ifeval": {
+      "status": null,
+      "accuracy": null,
+      "correct": null,
+      "n": null,
+      "method": null
+    },
+    "humaneval": {
+      "status": null,
+      "pass@1": null,
+      "n": 164
+    },
+    "gsm8k": {
+      "status": null,
+      "accuracy": null,
+      "correct": null,
+      "n": null,
+      "method": null
+    },
+    "niah": {
+      "status": "PASS",
+      "depths": [
+        32704,
+        65408,
+        117734
+      ],
+      "max_model_len": 131072
+    }
+  },
+  "infra_errors_total": 0,
+  "invalid_for_publish": false,
+  "disclosures": [
+    "systems profile only; systems rows are never valid for quality claims. context_length 131072.",
+    "BFCL-MT 137/200, BFCL-AST micro 220/600 (official scorers, unmodified).",
+    "NIAH 3/3 PASS at 32704/65408/117734 constructed tokens (25/50/90 pct of 131072). Served backend exposes only chat-completions; run used a local bridge shim that renders the served chat template locally and re-posts decoded prompt content via /v1/chat/completions so the server re-renders its own template; depth parity confirmed by server usage.prompt_tokens (117734 constructed vs 117703 server-counted at max depth). Needle recovered verbatim at all three depths; prompt SHA256s retained in private artifacts.",
+    "NIAH tokenizer built from the served model's own vocab.json + merges.txt (GPT2 byte-level BPE, vocab 248320); local counts differ from server only by chat-template control-token overhead (~0.03 pct at max depth).",
+    "Throughput prefill_tok_s (median 131792) is a client-side end-to-end proxy: the declared harness version computes it in lanes/throughput.py as usage.prompt_tokens / client request wall-time (long prompt / short generation, so it includes the short decode phase), NOT a server-side prefill timer. Prefix-cache hits on repeated prompts also inflate it; it is not cold-prefill throughput.",
+    "Speculative decoding active (MTP via q4-lite runtime, spec depth 3, server-log acceptance ~132/134) \u2014 decode/throughput numbers include MTP.",
+    "Template/thinking state per docs/PROCEDURES.md identity binding: R0B0BENCH_CHAT_TEMPLATE_KWARGS was UNSET for this run; the served template was the Strata pack chat_template.jinja default with reasoning ON ('Reasoning effort is set to high' system block), recorded in runtime.template_default.",
+    "latency stream itl_ms_mean is null: measurement missing, not unsupported. The harness does emit ITL from successive non-empty content chunks (src/r0b0bench/endpoint.py 207-218), but the served reasoning-ON template default consumed the entire 128-token cap as reasoning_tokens (per-row usage: completion_tokens=128, reasoning_tokens=128), leaving 0 content chunks per probe stream, so no inter-token gaps were observable. TTFT and E2EL are streamed c1."
+  ],
+  "artifact_roots_private": []
+}

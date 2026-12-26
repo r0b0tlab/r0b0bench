@@ -26,6 +26,7 @@
     "kit_status": "INCOMPLETE",
     "kit_status_note": "8 IFEval rows finish_reason length at 8192. Cap not raised."
   },
+  "invalid_for_publish": true,
   "scores": {
     "q200v2_text180": {
       "status": "INCOMPLETE",

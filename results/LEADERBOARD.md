@@ -1,6 +1,6 @@
 # r0b0bench leaderboard
 
-Entries: **19** · regenerated from `results/entries/*.json`
+Entries: **20** · regenerated from `results/entries/*.json`
 
 Comparable only within the same profile and disclosed scorer variants.
 
@@ -27,6 +27,7 @@ Comparable only within the same profile and disclosed scorer variants.
 | qwen38-27b-nvfp4-sglang-dflash2-k8-core-subset-20260819 | Qwen3.8-27B NVFP4 (r0b0tlab 4-of-4) | dflash2 K=8 draft=8 block=8, think-off | 0.865 | 0.872 | 0.963 | 0.820 | — | 0.690 | 0.273 | PASS | False |
 | qwen38-27b-nvfp4-sglang-dflash2-k8-core-subset-thinkon-low-20260819 | Qwen3.8-27B NVFP4 (r0b0tlab 4-of-4) | dflash2 K=8 draft=8 block=8, think-on reasoning_effort=low | 0.970 | 0.976 | 0.960 | 0.845 | — | 0.715 | 0.305 | PASS | False |
 | qwen38-27b-nvfp4-vllm-dflash2-k8-core-subset-20260820 | Qwen3.8-27B NVFP4 (r0b0tlab 4-of-4) | dflash2 K=8 draft=8 num_speculative_tokens=8, z-lab Qwen3.8-27B-DFlash2 draft, think-off | 0.870 | 0.890 | 0.963 | 0.825 | — | 0.565 | 0.270 | PASS | False |
+| qwen4-35b-a3b-gsq-iq3-s-x99-systems-20261223 | Qwen4-35B-A3B GSQ iq3_s (Strata q4- | mtp q4-lite MTP, rt-blk40, spec depth 3 | — | — | — | — | — | 0.685 | 0.367 | PASS | False |
 
 ## Performance
 
@@ -51,6 +52,7 @@ Comparable only within the same profile and disclosed scorer variants.
 | qwen38-27b-nvfp4-sglang-dflash2-k8-core-subset-20260819 | Qwen3.8-27B NVFP4 (r0b0tlab 4-of-4) | dflash2 K=8 draft=8 block=8, think-off | 26.022 | 22662.780 | 214.609 | 68.610 | 124.305 | 211.981 | 276.450 |
 | qwen38-27b-nvfp4-sglang-dflash2-k8-core-subset-thinkon-low-20260819 | Qwen3.8-27B NVFP4 (r0b0tlab 4-of-4) | dflash2 K=8 draft=8 block=8, think-on reasoning_effort=low | 30.453 | 26320.080 | 216.447 | 61.063 | 113.852 | 187.481 | 252.588 |
 | qwen38-27b-nvfp4-vllm-dflash2-k8-core-subset-20260820 | Qwen3.8-27B NVFP4 (r0b0tlab 4-of-4) | dflash2 K=8 draft=8 num_speculative_tokens=8, z-lab Qwen3.8-27B-DFlash2 draft, think-off | 21.770 | 826.400 | 259.074 | 67.057 | 121.492 | 211.523 | 279.250 |
+| qwen4-35b-a3b-gsq-iq3-s-x99-systems-20261223 | Qwen4-35B-A3B GSQ iq3_s (Strata q4- | mtp q4-lite MTP, rt-blk40, spec depth 3 | 149.911 | 131792.094 | 859.234 | 166.807 | 165.543 | 163.401 | 167.172 |
 
 ## Campaign protocols
 
@@ -85,4 +87,5 @@ Frozen campaign protocols documented in [`docs/PROCEDURES.md`](../docs/PROCEDURE
 - [`qwen38-27b-nvfp4-sglang-dflash2-k8-core-subset-20260819.json`](entries/qwen38-27b-nvfp4-sglang-dflash2-k8-core-subset-20260819.json) — qwen38-27b-nvfp4-sglang-dflash2-k8-core-subset-20260819
 - [`qwen38-27b-nvfp4-sglang-dflash2-k8-core-subset-thinkon-low-20260819.json`](entries/qwen38-27b-nvfp4-sglang-dflash2-k8-core-subset-thinkon-low-20260819.json) — qwen38-27b-nvfp4-sglang-dflash2-k8-core-subset-thinkon-low-20260819
 - [`qwen38-27b-nvfp4-vllm-dflash2-k8-core-subset-20260820.json`](entries/qwen38-27b-nvfp4-vllm-dflash2-k8-core-subset-20260820.json) — qwen38-27b-nvfp4-vllm-dflash2-k8-core-subset-20260820
+- [`qwen4-35b-a3b-gsq-iq3-s-x99-systems-20261223.json`](entries/qwen4-35b-a3b-gsq-iq3-s-x99-systems-20261223.json) — qwen4-35b-a3b-gsq-iq3-s-x99-systems-20261223
 
