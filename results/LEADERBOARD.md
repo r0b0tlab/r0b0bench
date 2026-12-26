@@ -1,6 +1,6 @@
 # r0b0bench leaderboard
 
-Entries: **21** · regenerated from `results/entries/*.json`
+Entries: **20** · regenerated from `results/entries/*.json`
 
 Comparable only within the same profile and disclosed scorer variants.
 
@@ -8,7 +8,6 @@ Comparable only within the same profile and disclosed scorer variants.
 
 | entry_id | model | spec | GSM8K | HE@1 | QA | IFEval | MultiChallenge | BFCL-MT | ASTµ | NIAH | invalid |
 |----------|-------|------|------:|-----:|---:|-------:|---------------:|-------:|-----:|------|---------|
-| bolt-exl3-2.08bpw-3090-q200v2-20261016 | Nemotron 3.5 Bolt 74B-A9B EXL3 2.08 | none | — | — | — | — | — | — | — | — | None |
 | dsv4-flash-native-v11-core-subset-20260803 | DeepSeek-V4-Flash DSpark NVFP4 (dua | dspark K=6 | 0.950 | 0.909 | 0.960 | 0.795 | — | 0.755 | 0.362 | PASS | False |
 | dsv41-flash-tp4-sglang-sm121-overlay-v2-q200v2-20260916 | DeepSeek-V4.1-Flash (4x GB10) | dspark K=5 | — | — | — | — | — | — | — | 512K: INFRA_FAILURE; 1M: INFRA_FAILURE | False |
 | dsv41-flash-tp4-sglang-sm121-overlay-v4-niah512-20260916 | DeepSeek-V4.1-Flash (4x GB10) | dspark K=5 | — | — | — | — | — | — | — | PASS | False |
@@ -34,7 +33,6 @@ Comparable only within the same profile and disclosed scorer variants.
 
 | entry_id | model | spec | decode tok/s | prefill tok/s | TTFT ms | c1 agg | c2 agg | c4 agg | c6 agg |
 |----------|-------|------|------------:|-------------:|-------:|-------:|-------:|-------:|-------:|
-| bolt-exl3-2.08bpw-3090-q200v2-20261016 | Nemotron 3.5 Bolt 74B-A9B EXL3 2.08 | none | — | — | — | — | — | — | — |
 | dsv4-flash-native-v11-core-subset-20260803 | DeepSeek-V4-Flash DSpark NVFP4 (dua | dspark K=6 | 40.164 | 29203.666 | 221.884 | 86.931 | 145.889 | 239.311 | 337.761 |
 | dsv41-flash-tp4-sglang-sm121-overlay-v2-q200v2-20260916 | DeepSeek-V4.1-Flash (4x GB10) | dspark K=5 | — | — | — | — | — | — | — |
 | dsv41-flash-tp4-sglang-sm121-overlay-v4-niah512-20260916 | DeepSeek-V4.1-Flash (4x GB10) | dspark K=5 | — | — | — | — | — | — | — |
@@ -62,7 +60,6 @@ Frozen campaign protocols documented in [`docs/PROCEDURES.md`](../docs/PROCEDURE
 
 | entry_id | profile | headline | detail |
 |----------|---------|----------|--------|
-| bolt-exl3-2.08bpw-3090-q200v2-20261016 | q200v2 | — | text180 —; BFCL-hard20 —; NIAH — |
 | dsv41-flash-tp4-sglang-sm121-overlay-v2-q200v2-20260916 | q200v2 | 0.945 | text180 0.972; BFCL-hard20 0.700; NIAH 512K: INFRA_FAILURE; 1M: INFRA_FAILURE |
 | glm53-flash-nvfp4-dflash2-q200v2-20260910 | q200v2 | — | text180 0.955; BFCL-hard20 0.700; NIAH — |
 | glm53-flash-nvfp4-dflash2-vision-20260910 | vision | — | cvbench —; mmvp-paired —; rwqa —; ocrbench — |
@@ -71,7 +68,6 @@ Frozen campaign protocols documented in [`docs/PROCEDURES.md`](../docs/PROCEDURE
 
 ## Files
 
-- [`bolt-exl3-2.08bpw-3090-q200v2-20261016.json`](entries/bolt-exl3-2.08bpw-3090-q200v2-20261016.json) — bolt-exl3-2.08bpw-3090-q200v2-20261016
 - [`dsv4-flash-native-v11-core-subset-20260803.json`](entries/dsv4-flash-native-v11-core-subset-20260803.json) — dsv4-flash-native-v11-core-subset-20260803
 - [`dsv41-flash-tp4-sglang-sm121-overlay-v2-q200v2-20260916.json`](entries/dsv41-flash-tp4-sglang-sm121-overlay-v2-q200v2-20260916.json) — dsv41-flash-tp4-sglang-sm121-overlay-v2-q200v2-20260916
 - [`dsv41-flash-tp4-sglang-sm121-overlay-v4-niah512-20260916.json`](entries/dsv41-flash-tp4-sglang-sm121-overlay-v4-niah512-20260916.json) — dsv41-flash-tp4-sglang-sm121-overlay-v4-niah512-20260916

@@ -16,7 +16,8 @@
       "method": "mtp",
       "config": "q4-lite MTP, rt-blk40, spec depth 3",
       "server_log_acceptance": "~132/134 draft tokens accepted"
-    }
+    },
+    "template_default": "reasoning ON — served Strata pack chat_template.jinja default (injects 'Reasoning effort is set to high' system block); R0B0BENCH_CHAT_TEMPLATE_KWARGS was unset for this run; q4-lite (llama.cpp-family) server ignores unknown chat_template_kwargs sent in extra_body"
   },
   "harness": {
     "name": "r0b0bench",
@@ -154,9 +155,10 @@
     "BFCL-MT 137/200, BFCL-AST micro 220/600 (official scorers, unmodified).",
     "NIAH 3/3 PASS at 32704/65408/117734 constructed tokens (25/50/90 pct of 131072). Served backend exposes only chat-completions; run used a local bridge shim that renders the served chat template locally and re-posts decoded prompt content via /v1/chat/completions so the server re-renders its own template; depth parity confirmed by server usage.prompt_tokens (117734 constructed vs 117703 server-counted at max depth). Needle recovered verbatim at all three depths; prompt SHA256s retained in private artifacts.",
     "NIAH tokenizer built from the served model's own vocab.json + merges.txt (GPT2 byte-level BPE, vocab 248320); local counts differ from server only by chat-template control-token overhead (~0.03 pct at max depth).",
-    "Throughput prefill median 131792 tok/s is server-side with prefix-cache hits on repeated prompts; it is not cold-prefill throughput.",
+    "Throughput prefill_tok_s (median 131792) is a client-side end-to-end proxy: the declared harness version computes it in lanes/throughput.py as usage.prompt_tokens / client request wall-time (long prompt / short generation, so it includes the short decode phase), NOT a server-side prefill timer. Prefix-cache hits on repeated prompts also inflate it; it is not cold-prefill throughput.",
     "Speculative decoding active (MTP via q4-lite runtime, spec depth 3, server-log acceptance ~132/134) \u2014 decode/throughput numbers include MTP.",
-    "latency itl_ms_mean not emitted by this harness version's stream path (null); TTFT and E2EL are streamed c1."
+    "Template/thinking state per docs/PROCEDURES.md identity binding: R0B0BENCH_CHAT_TEMPLATE_KWARGS was UNSET for this run; the served template was the Strata pack chat_template.jinja default with reasoning ON ('Reasoning effort is set to high' system block), recorded in runtime.template_default.",
+    "latency stream itl_ms_mean is null: measurement missing, not unsupported. The harness does emit ITL from successive non-empty content chunks (src/r0b0bench/endpoint.py 207-218), but the served reasoning-ON template default consumed the entire 128-token cap as reasoning_tokens (per-row usage: completion_tokens=128, reasoning_tokens=128), leaving 0 content chunks per probe stream, so no inter-token gaps were observable. TTFT and E2EL are streamed c1."
   ],
   "artifact_roots_private": []
 }
